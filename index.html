@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Lilt — lyrics that float over everything</title>
+<meta name="description" content="A calm floating widget that shows time-synced lyrics for whatever is playing — Spotify, YouTube, any player. Free, no account, works offline." />
+<style>
+  :root{
+    --bg:#0a0910; --bg2:#0f0d18; --card:rgba(255,255,255,.035); --line:rgba(255,255,255,.09);
+    --text:#e9e7f2; --muted:#9d9bb0; --accent:#8b5cf6; --accent2:#c4b5fd;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 520px at 50% -10%, rgba(139,92,246,.28), transparent 70%),
+      radial-gradient(700px 400px at 90% 10%, rgba(56,189,248,.10), transparent 65%),
+      var(--bg);
+    color:var(--text);
+    font:400 16px/1.6 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  header{padding:64px 0 8px;text-align:center}
+  .logo{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:6px 14px 6px 10px;border:1px solid var(--line);border-radius:999px;
+    background:rgba(255,255,255,.03);font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--accent2)
+  }
+  .logo i{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,#8b5cf6,#38bdf8);display:block}
+  h1{
+    font-size:clamp(34px,6vw,58px);line-height:1.08;letter-spacing:-.03em;font-weight:800;
+    margin:22px 0 14px;
+  }
+  h1 span{background:linear-gradient(100deg,#fff 20%,#c4b5fd 55%,#7dd3fc 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{font-size:clamp(16px,2.2vw,19px);color:var(--muted);max-width:620px;margin:0 auto}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:30px 0 8px}
+  .btn{
+    display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;
+    padding:12px 20px;border-radius:14px;text-decoration:none;font-weight:600;font-size:15px;
+    border:1px solid var(--line);background:var(--card);color:var(--text);transition:.18s ease
+  }
+  .btn small{font-weight:500;font-size:12px;color:var(--muted);letter-spacing:.01em}
+  .btn:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.07)}
+  .btn.primary{background:linear-gradient(135deg,#8b5cf6,#6d28d9);border-color:transparent;box-shadow:0 14px 40px -12px rgba(139,92,246,.7)}
+  .btn.primary small{color:rgba(255,255,255,.75)}
+  .btn.primary:hover{background:linear-gradient(135deg,#9b6bff,#7c3aed)}
+  .shot{margin:38px auto 0;max-width:860px}
+  .shot img{width:100%;display:block;border-radius:18px;border:1px solid var(--line);box-shadow:0 40px 120px -40px rgba(139,92,246,.55)}
+  .shot figcaption{color:var(--muted);font-size:13px;margin-top:12px;text-align:center}
+  section{padding:64px 0 0}
+  h2{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);margin:0 0 22px}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .card{padding:20px;border-radius:16px;border:1px solid var(--line);background:var(--card)}
+  .card h3{margin:0 0 6px;font-size:16px}
+  .card p{margin:0;color:var(--muted);font-size:14.5px}
+  .steps{counter-reset:s;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .step{padding:18px 20px;border-radius:16px;border:1px solid var(--line);background:var(--card);position:relative}
+  .step:before{counter-increment:s;content:counter(s);position:absolute;top:-12px;left:18px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+  .step b{display:block;margin:6px 0 4px;font-size:15px}
+  .step span{color:var(--muted);font-size:14px}
+  code{background:rgba(255,255,255,.07);padding:2px 6px;border-radius:6px;font-size:13px}
+  .note{margin-top:18px;padding:16px 18px;border-radius:14px;border:1px solid rgba(139,92,246,.28);background:rgba(139,92,246,.09);color:#ddd6fe;font-size:14px}
+  footer{margin:72px 0 40px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+  a{color:var(--accent2)}
+  @media (max-width:560px){header{padding-top:40px}.btn{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo"><i></i> Lilt 0.2.0 · free · no account</div>
+    <h1><span>The words of whatever<br/>you're playing, on top.</span></h1>
+    <p class="lede">A calm little window that floats over everything and shows time-synced lyrics — Spotify, YouTube, VLC, anything your computer can name.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/nk12Kumar/lilt-releases/releases/latest/download/Lilt_0.2.0_x64-setup.exe">
+        Download for Windows <small>installer · 2.3 MB</small>
+      </a>
+      <a class="btn" href="https://github.com/nk12Kumar/lilt-releases/releases/latest/download/Lilt-portable.exe">
+        Portable version <small>single .exe, no install</small>
+      </a>
+      <a class="btn" href="https://github.com/nk12Kumar/lilt-releases/releases/latest/download/lilt-extension.zip">
+        Browser add-on <small>for YouTube lyrics</small>
+      </a>
+    </div>
+  </header>
+
+  <figure class="shot">
+    <img src="img/widget.png" alt="The Lilt floating widget showing the current lyric, the previous and the next line, translated into English" />
+    <figcaption>The widget, mid-song — current line bright, neighbours softly fading, English version under the original.</figcaption>
+  </figure>
+
+  <section>
+    <h2>What it does</h2>
+    <div class="grid">
+      <div class="card"><h3>Finds what's playing</h3><p>Windows media sessions and Linux MPRIS — so it follows Spotify, browser tabs, VLC and most other players on its own.</p></div>
+      <div class="card"><h3>Time-synced words</h3><p>Lines light up as they're sung, scrolling smoothly, with the next line always visible. Tap once to nudge sync on a stubborn track.</p></div>
+      <div class="card"><h3>English for any song</h3><p>Tamil, Hindi, Spanish, Japanese — the English version appears in place of the original, cached so it works offline next time.</p></div>
+      <div class="card"><h3>Three ways to look</h3><p>Compact for a glance, Full for the whole verse, Minimal for one line and nothing else. Resize and drag it anywhere.</p></div>
+      <div class="card"><h3>Yours to style</h3><p>Six themes — Minimal Dark, Spotify-inspired, AMOLED, Glass, Transparent — plus fonts, colours, gradients, opacity and corners.</p></div>
+      <div class="card"><h3>Over a game</h3><p>Borderless, always-on-top and click-through, with a gaming mode that strips every control. Works with windowed and borderless games.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Install</h2>
+    <div class="steps">
+      <div class="step"><b>Run the installer</b><span>Windows may show "unrecognised app" — choose More info → Run anyway. It installs per-user, no admin password.</span></div>
+      <div class="step"><b>Play something</b><span>Start Spotify or a YouTube video. The widget appears by itself with the lyrics already in sync.</span></div>
+      <div class="step"><b>Make it yours</b><span>Right-click the widget for size, mode and English. Ctrl+Shift+L hides and shows it from anywhere.</span></div>
+    </div>
+    <div class="note">
+      <strong>YouTube needs the little add-on.</strong> Browsers don't tell Windows which video is playing, so install
+      <code>lilt-extension.zip</code> in Chrome or Edge (chrome://extensions → Developer mode → Load unpacked), or in the
+      app: Sources → Open extension folder.
+    </div>
+  </section>
+
+  <section>
+    <h2>Linux</h2>
+    <div class="card" style="max-width:none">
+      <h3>CachyOS, Arch, KDE Plasma</h3>
+      <p>Builds and runs from source with MPRIS detection. On <strong>X11</strong> the overlay behaves like Windows — always on top, click-through. On <strong>Wayland</strong> the compositor decides: the widget still shows lyrics, but staying above other windows and passing clicks through depend on the session. Plasma on X11 is the recommended session for gaming overlays. An AppImage is on the way; until then: <code>npm install &amp;&amp; npm run tauri build</code>.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>Lyrics from <a href="https://lrclib.net">LRCLIB</a> · translations from MyMemory · no account, no tracking</span>
+    <span><a href="https://github.com/nk12Kumar/lilt-releases/releases">All releases</a></span>
+  </footer>
+
+</div>
+</body>
+</html>
